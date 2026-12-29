@@ -1,0 +1,642 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Pluto · Customer retention</title><style>
+body{background:#f4f5ef;color:#142e34;margin:0;font:16px/1.5 system-ui}main{max-width:1080px;margin:auto;padding:4vw}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-bottom:1px solid #ccd7d3;padding-bottom:18px;font:bold 13px monospace;letter-spacing:1px}b{color:#08665d}
+h1{font:normal clamp(36px,5vw,62px) Georgia;margin:36px 0 8px}h2{font-size:21px;margin-top:34px}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:26px 0}article{background:#123b40;color:#c1e9cf;border-radius:12px;padding:20px;font-size:14px}strong{display:block;color:white;font-size:26px}
+div{overflow:auto;background:white;border-radius:12px;padding:14px;margin:16px 0;max-height:480px}
+table{font-size:14px;width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th,td{padding:10px;border-bottom:1px solid #edf0ed}th{position:sticky;top:0;background:#dceae3;text-align:left}svg{width:100%;min-width:580px}small{color:#47636a}aside{background:#ffe9be;padding:14px;border-radius:10px}
+</style><main><header>PLUTO / PACKAGING <b>DEMO  /  SYNTHETIC DATA</b></header><h1>Customer retention</h1>
+<small>Through 2025-12-31 · 1,365 accepted lines · 99 accounts · Gross sales only</small>
+<section><article>Active in past year<strong>62</strong></article><article>90+ days since sale<strong>25</strong></article><article>Single purchase day<strong>8</strong></article><article>ML scores<strong>Pilot</strong></article></section><aside>Exploratory model passed the Brier comparison. Validate on future orders. No purchase in the next 90 days is the outcome. A long buying cycle can look like inactivity.</aside><h2>Customer groups</h2>Groups are numbered by increasing median spend. Bars show the share of accounts.<p>Group 1 · 11 accounts</p><div style="padding:0"><div style="margin:0;padding:0;background:#167969;height:12px;width:17.741935483870968%"></div></div><p>Group 2 · 17 accounts</p><div style="padding:0"><div style="margin:0;padding:0;background:#167969;height:12px;width:27.419354838709676%"></div></div><p>Group 3 · 34 accounts</p><div style="padding:0"><div style="margin:0;padding:0;background:#167969;height:12px;width:54.83870967741935%"></div></div><div><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>group</th>
+      <th>accounts</th>
+      <th>median_days</th>
+      <th>median_frequency</th>
+      <th>gross</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Group 1</td>
+      <td>11</td>
+      <td>258.00</td>
+      <td>1.00</td>
+      <td>196600</td>
+    </tr>
+    <tr>
+      <td>Group 2</td>
+      <td>17</td>
+      <td>161.00</td>
+      <td>3.00</td>
+      <td>954000</td>
+    </tr>
+    <tr>
+      <td>Group 3</td>
+      <td>34</td>
+      <td>35.00</td>
+      <td>6.50</td>
+      <td>4211600</td>
+    </tr>
+  </tbody>
+</table></div><h2>Account review</h2><p>Past 365 days · longest gaps first. Check order history and contact preferences before following up.</p><div><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>customer</th>
+      <th>days_since</th>
+      <th>purchase_days</th>
+      <th>gross_sales</th>
+      <th>group</th>
+      <th>review</th>
+      <th>inactivity_pct</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Account 045</td>
+      <td>363</td>
+      <td>1</td>
+      <td>5600</td>
+      <td>Group 1</td>
+      <td>Check account status</td>
+      <td>71.34</td>
+    </tr>
+    <tr>
+      <td>Account 080</td>
+      <td>351</td>
+      <td>1</td>
+      <td>24300</td>
+      <td>Group 1</td>
+      <td>Check account status</td>
+      <td>75.26</td>
+    </tr>
+    <tr>
+      <td>Account 055</td>
+      <td>337</td>
+      <td>1</td>
+      <td>28600</td>
+      <td>Group 1</td>
+      <td>Check account status</td>
+      <td>75.30</td>
+    </tr>
+    <tr>
+      <td>Account 074</td>
+      <td>332</td>
+      <td>1</td>
+      <td>14700</td>
+      <td>Group 1</td>
+      <td>Check account status</td>
+      <td>73.26</td>
+    </tr>
+    <tr>
+      <td>Account 035</td>
+      <td>325</td>
+      <td>2</td>
+      <td>60000</td>
+      <td>Group 2</td>
+      <td>Check account status</td>
+      <td>69.63</td>
+    </tr>
+    <tr>
+      <td>Account 029</td>
+      <td>283</td>
+      <td>1</td>
+      <td>16800</td>
+      <td>Group 1</td>
+      <td>Check account status</td>
+      <td>71.97</td>
+    </tr>
+    <tr>
+      <td>Account 081</td>
+      <td>282</td>
+      <td>2</td>
+      <td>64400</td>
+      <td>Group 2</td>
+      <td>Check account status</td>
+      <td>68.23</td>
+    </tr>
+    <tr>
+      <td>Account 020</td>
+      <td>258</td>
+      <td>2</td>
+      <td>8100</td>
+      <td>Group 1</td>
+      <td>Check account status</td>
+      <td>60.08</td>
+    </tr>
+    <tr>
+      <td>Account 002</td>
+      <td>251</td>
+      <td>1</td>
+      <td>21000</td>
+      <td>Group 1</td>
+      <td>Check account status</td>
+      <td>71.34</td>
+    </tr>
+    <tr>
+      <td>Account 031</td>
+      <td>249</td>
+      <td>2</td>
+      <td>33800</td>
+      <td>Group 2</td>
+      <td>Check account status</td>
+      <td>64.62</td>
+    </tr>
+    <tr>
+      <td>Account 059</td>
+      <td>238</td>
+      <td>3</td>
+      <td>48000</td>
+      <td>Group 2</td>
+      <td>Check account status</td>
+      <td>58.99</td>
+    </tr>
+    <tr>
+      <td>Account 039</td>
+      <td>233</td>
+      <td>3</td>
+      <td>37400</td>
+      <td>Group 2</td>
+      <td>Check account status</td>
+      <td>57.81</td>
+    </tr>
+    <tr>
+      <td>Account 061</td>
+      <td>227</td>
+      <td>3</td>
+      <td>42000</td>
+      <td>Group 2</td>
+      <td>Check account status</td>
+      <td>57.90</td>
+    </tr>
+    <tr>
+      <td>Account 062</td>
+      <td>225</td>
+      <td>2</td>
+      <td>16800</td>
+      <td>Group 1</td>
+      <td>Check account status</td>
+      <td>60.93</td>
+    </tr>
+    <tr>
+      <td>Account 021</td>
+      <td>222</td>
+      <td>3</td>
+      <td>95200</td>
+      <td>Group 2</td>
+      <td>Check account status</td>
+      <td>60.55</td>
+    </tr>
+    <tr>
+      <td>Account 005</td>
+      <td>211</td>
+      <td>4</td>
+      <td>33600</td>
+      <td>Group 2</td>
+      <td>Check account status</td>
+      <td>50.98</td>
+    </tr>
+    <tr>
+      <td>Account 092</td>
+      <td>183</td>
+      <td>1</td>
+      <td>29700</td>
+      <td>Group 1</td>
+      <td>Check account status</td>
+      <td>68.91</td>
+    </tr>
+    <tr>
+      <td>Account 069</td>
+      <td>161</td>
+      <td>5</td>
+      <td>103600</td>
+      <td>Group 2</td>
+      <td>Review reorder cycle</td>
+      <td>47.35</td>
+    </tr>
+    <tr>
+      <td>Account 006</td>
+      <td>151</td>
+      <td>3</td>
+      <td>47500</td>
+      <td>Group 2</td>
+      <td>Review reorder cycle</td>
+      <td>53.00</td>
+    </tr>
+    <tr>
+      <td>Account 034</td>
+      <td>148</td>
+      <td>6</td>
+      <td>165300</td>
+      <td>Group 3</td>
+      <td>Review reorder cycle</td>
+      <td>44.42</td>
+    </tr>
+    <tr>
+      <td>Account 099</td>
+      <td>146</td>
+      <td>1</td>
+      <td>15400</td>
+      <td>Group 1</td>
+      <td>Review reorder cycle</td>
+      <td>64.06</td>
+    </tr>
+    <tr>
+      <td>Account 040</td>
+      <td>140</td>
+      <td>5</td>
+      <td>87400</td>
+      <td>Group 2</td>
+      <td>Review reorder cycle</td>
+      <td>44.88</td>
+    </tr>
+    <tr>
+      <td>Account 033</td>
+      <td>138</td>
+      <td>3</td>
+      <td>61600</td>
+      <td>Group 2</td>
+      <td>Review reorder cycle</td>
+      <td>52.78</td>
+    </tr>
+    <tr>
+      <td>Account 014</td>
+      <td>131</td>
+      <td>4</td>
+      <td>46200</td>
+      <td>Group 2</td>
+      <td>Review reorder cycle</td>
+      <td>45.85</td>
+    </tr>
+    <tr>
+      <td>Account 019</td>
+      <td>105</td>
+      <td>2</td>
+      <td>15600</td>
+      <td>Group 1</td>
+      <td>Review reorder cycle</td>
+      <td>50.72</td>
+    </tr>
+    <tr>
+      <td>Account 052</td>
+      <td>74</td>
+      <td>6</td>
+      <td>110400</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>34.28</td>
+    </tr>
+    <tr>
+      <td>Account 028</td>
+      <td>69</td>
+      <td>5</td>
+      <td>117300</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>36.92</td>
+    </tr>
+    <tr>
+      <td>Account 098</td>
+      <td>69</td>
+      <td>5</td>
+      <td>69300</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>35.11</td>
+    </tr>
+    <tr>
+      <td>Account 012</td>
+      <td>65</td>
+      <td>3</td>
+      <td>80600</td>
+      <td>Group 2</td>
+      <td>Routine review</td>
+      <td>43.86</td>
+    </tr>
+    <tr>
+      <td>Account 091</td>
+      <td>64</td>
+      <td>7</td>
+      <td>161200</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>31.11</td>
+    </tr>
+    <tr>
+      <td>Account 072</td>
+      <td>60</td>
+      <td>2</td>
+      <td>31000</td>
+      <td>Group 2</td>
+      <td>Routine review</td>
+      <td>45.91</td>
+    </tr>
+    <tr>
+      <td>Account 088</td>
+      <td>57</td>
+      <td>9</td>
+      <td>117300</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>24.78</td>
+    </tr>
+    <tr>
+      <td>Account 056</td>
+      <td>57</td>
+      <td>6</td>
+      <td>94500</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>30.76</td>
+    </tr>
+    <tr>
+      <td>Account 027</td>
+      <td>57</td>
+      <td>2</td>
+      <td>24200</td>
+      <td>Group 2</td>
+      <td>Routine review</td>
+      <td>44.33</td>
+    </tr>
+    <tr>
+      <td>Account 065</td>
+      <td>54</td>
+      <td>9</td>
+      <td>156000</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>25.04</td>
+    </tr>
+    <tr>
+      <td>Account 095</td>
+      <td>53</td>
+      <td>7</td>
+      <td>201000</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>29.71</td>
+    </tr>
+    <tr>
+      <td>Account 024</td>
+      <td>53</td>
+      <td>6</td>
+      <td>173600</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>31.88</td>
+    </tr>
+    <tr>
+      <td>Account 001</td>
+      <td>53</td>
+      <td>8</td>
+      <td>128000</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>26.16</td>
+    </tr>
+    <tr>
+      <td>Account 016</td>
+      <td>51</td>
+      <td>5</td>
+      <td>89700</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>32.42</td>
+    </tr>
+    <tr>
+      <td>Account 084</td>
+      <td>49</td>
+      <td>5</td>
+      <td>99200</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>32.29</td>
+    </tr>
+    <tr>
+      <td>Account 090</td>
+      <td>49</td>
+      <td>3</td>
+      <td>57500</td>
+      <td>Group 2</td>
+      <td>Routine review</td>
+      <td>39.05</td>
+    </tr>
+    <tr>
+      <td>Account 030</td>
+      <td>43</td>
+      <td>9</td>
+      <td>150000</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>22.77</td>
+    </tr>
+    <tr>
+      <td>Account 053</td>
+      <td>38</td>
+      <td>6</td>
+      <td>100800</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>26.62</td>
+    </tr>
+    <tr>
+      <td>Account 064</td>
+      <td>37</td>
+      <td>7</td>
+      <td>71300</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>23.09</td>
+    </tr>
+    <tr>
+      <td>Account 066</td>
+      <td>37</td>
+      <td>4</td>
+      <td>70000</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>31.65</td>
+    </tr>
+    <tr>
+      <td>Account 086</td>
+      <td>33</td>
+      <td>8</td>
+      <td>98700</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>21.02</td>
+    </tr>
+    <tr>
+      <td>Account 054</td>
+      <td>30</td>
+      <td>3</td>
+      <td>55000</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>33.02</td>
+    </tr>
+    <tr>
+      <td>Account 009</td>
+      <td>29</td>
+      <td>7</td>
+      <td>114800</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>22.12</td>
+    </tr>
+    <tr>
+      <td>Account 082</td>
+      <td>26</td>
+      <td>9</td>
+      <td>159500</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>18.65</td>
+    </tr>
+    <tr>
+      <td>Account 026</td>
+      <td>26</td>
+      <td>5</td>
+      <td>71400</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>24.63</td>
+    </tr>
+    <tr>
+      <td>Account 094</td>
+      <td>25</td>
+      <td>9</td>
+      <td>139200</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>18.04</td>
+    </tr>
+    <tr>
+      <td>Account 036</td>
+      <td>25</td>
+      <td>3</td>
+      <td>74400</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>31.95</td>
+    </tr>
+    <tr>
+      <td>Account 083</td>
+      <td>23</td>
+      <td>4</td>
+      <td>144000</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>28.74</td>
+    </tr>
+    <tr>
+      <td>Account 007</td>
+      <td>19</td>
+      <td>7</td>
+      <td>135200</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>18.99</td>
+    </tr>
+    <tr>
+      <td>Account 063</td>
+      <td>19</td>
+      <td>7</td>
+      <td>118800</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>18.69</td>
+    </tr>
+    <tr>
+      <td>Account 037</td>
+      <td>18</td>
+      <td>5</td>
+      <td>92000</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>21.95</td>
+    </tr>
+    <tr>
+      <td>Account 068</td>
+      <td>18</td>
+      <td>4</td>
+      <td>72900</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>24.34</td>
+    </tr>
+    <tr>
+      <td>Account 079</td>
+      <td>15</td>
+      <td>7</td>
+      <td>114400</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>16.87</td>
+    </tr>
+    <tr>
+      <td>Account 060</td>
+      <td>13</td>
+      <td>3</td>
+      <td>86800</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>25.66</td>
+    </tr>
+    <tr>
+      <td>Account 047</td>
+      <td>8</td>
+      <td>10</td>
+      <td>225000</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>10.94</td>
+    </tr>
+    <tr>
+      <td>Account 003</td>
+      <td>7</td>
+      <td>7</td>
+      <td>116600</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>12.32</td>
+    </tr>
+    <tr>
+      <td>Account 071</td>
+      <td>6</td>
+      <td>11</td>
+      <td>318000</td>
+      <td>Group 3</td>
+      <td>Routine review</td>
+      <td>9.44</td>
+    </tr>
+  </tbody>
+</table></div><h2>Evidence check</h2><p>999 completed account snapshots. Accounts may repeat over time. At least 30 distinct training accounts are required, alongside volume and outcome checks.</p><p>Final two 90-day windows. Lower Brier is better. ROC AUC measures ranking.</p><div><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model</th>
+      <th>Brier</th>
+      <th>ROC AUC</th>
+      <th>Train rows</th>
+      <th>Test rows</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Logistic regression</td>
+      <td>0.21</td>
+      <td>0.83</td>
+      <td>847</td>
+      <td>152</td>
+    </tr>
+    <tr>
+      <td>Historical rate</td>
+      <td>0.30</td>
+      <td>0.50</td>
+      <td>847</td>
+      <td>152</td>
+    </tr>
+  </tbody>
+</table></div><hr><small>Local analysis · Check source coverage, duplicate entries and units before acting. No business impact is claimed.</small></main></html>
