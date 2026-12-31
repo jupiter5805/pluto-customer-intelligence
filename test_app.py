@@ -29,3 +29,24 @@ class Retention(unittest.TestCase):
         self.assertTrue(((p>=0)&(p<=1)).all())
         self.assertEqual(len(p),len(x))
         self.assertEqual(len(set(classify(x))),3)
+
+
+class InactivityWindowTests(unittest.TestCase):
+    def test_purchase_on_day_91_is_outside_the_label_window(self):
+        at = pd.Timestamp("2025-01-01")
+
+        data = pd.DataFrame([
+            [at - 364 * DAY, "A", 1, 10],
+            [at - 364 * DAY, "B", 1, 10],
+            [at + 90 * DAY, "A", 1, 15],
+            [at + 91 * DAY, "B", 1, 15],
+        ], columns=COLS)
+
+        labels = history(
+            data, at + 90 * DAY
+        ).set_index("customer")["inactive"]
+
+        self.assertEqual(
+            labels.to_dict(),
+            {"A": 0, "B": 1}
+        )
